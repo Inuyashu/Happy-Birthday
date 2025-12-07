@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Kayla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+
+  <div id="lock-screen" class="lock-screen">
+    <h2>🔒</h2>
+
+    <input type="password" id="code-input" placeholder="Tulis kodenya…">
+  
+    <button onclick="checkCode()">★</button>
+
+    <p id="error-msg" style="color:rgb(43, 6, 50); display:none;">Kode salah</p>
+  </div>
+
+  <div class="stars">
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+  </div>
+
+  <div class="scene">
+
+    <div class="cake-wrapper">
+      <div class="cake">
+        <div class="plate"></div>
+
+        <div class="layer bottom">
+          <div class="drip"></div>
+        </div>
+
+        <div class="layer middle">
+          <div class="drip"></div>
+        </div>
+
+        <!-- 👇 22 lleva a carta.html -->
+        <a href="carta.html" class="age-22">22</a>
+
+        <div class="layer top">
+          <div class="drip"></div>
+        </div>
+
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="index.js"></script>
+
+</body>
+</html>

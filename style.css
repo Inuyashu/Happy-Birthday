@@ -1,0 +1,370 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(#ffe9f0, #fdd5a5);
+  font-family: system-ui, sans-serif;
+}
+
+
+/* CONTENEDOR PRINCIPAL: PASTEL + CARTA */
+
+.scene {
+  text-align: center;
+  margin-top: 40px;   /* 👈 baja pastel + carta */
+  margin-left: 60px;  /* 👈 los aleja un poco del borde izquierdo */
+}
+
+.cake-wrapper {
+  text-align: center;
+}
+
+.cake {
+  position: relative;
+  margin: 0 auto;
+  width: 380px;
+  height: 380px;
+}
+
+/* Plato */
+
+.plate {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 40px;
+  background: radial-gradient(circle at 50% 0%, #ffffff, #d7dde5);
+  border-radius: 50%;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 22px 22px 18px 18px;
+  box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+.layer.bottom {
+  bottom: 30px;
+  width: 220px;
+  height: 80px;
+  background: linear-gradient(#f7c59f, #e5a16b);
+}
+
+.layer.middle {
+  bottom: 90px;
+  width: 190px;
+  height: 65px;
+  background: linear-gradient(#ffb3d1, #e686aa);
+}
+
+.layer.top {
+  bottom: 140px;
+  width: 150px;
+  height: 55px;
+  background: linear-gradient(#fff0b3, #ffd36b);
+  z-index: 10;   /* pastel arriba */
+}
+
+/* Detalle de relleno (rayas) */
+
+.layer::before {
+  content: "";
+  position: absolute;
+  inset: 40% 0 10%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.7) 0,
+    rgba(255,255,255,0.7) 10px,
+    transparent 10px,
+    transparent 18px
+  );
+  opacity: 0.8;
+}
+
+/* Glaseado que cae */
+
+.drip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 26px;
+  background: #fff;
+  border-radius: 20px 20px 16px 16px;
+}
+
+.drip::before,
+.drip::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 32px;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.drip::before {
+  left: 30px;
+  top: 12px;
+}
+
+.drip::after {
+  right: 35px;
+  top: 6px;
+}
+
+/* --- VELA --- */
+
+.candle {
+  position: absolute;
+  bottom: 165px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 60px;
+  background: linear-gradient(#ffffff, #dddddd);
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  z-index: 9;    /* debajo del glaseado superior */
+}
+
+/* llama */
+
+.flame {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 30px;
+  background: radial-gradient(circle at 15% 10%, #fff8a8, #ff9900);
+  border-radius: 50%;
+  animation: flame 0.6s infinite alternate;
+  z-index: 20;
+}
+
+/* Animación */
+@keyframes flame {
+  0% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.2);
+    opacity: 1;
+  }
+}
+
+.cake-link:hover {
+  color: #ff66c4;
+  text-decoration: underline;
+}
+
+.age-22 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 120px;        
+  font-size: 42px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 3px 5px rgba(0,0,0,0.3);
+  text-decoration: none;
+  z-index: 20;
+}
+
+.age-22:hover {
+  color: #ffe9f0;
+}
+
+/* CARTA */
+
+.bday-card {
+  max-width: 420px;
+  padding: 24px 28px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  font-family: system-ui, sans-serif;
+  margin: 40px auto 0;   
+}
+
+.bday-card h2 {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.bday-card p {
+  line-height: 1.6;        /* separación entre líneas */
+  margin-bottom: 12px;     /* separación entre párrafos */
+  text-align: justify;
+}
+
+.card-image {
+  max-width: 100%;
+  margin-top: 15px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cake-wrapper {
+  text-align: center;
+}
+ .back-link {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 18px;
+  text-decoration: none;
+  color: #9a6ae3;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.back-link:hover {
+  color: #ff66c4;
+  text-decoration: underline;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bday-card {
+  max-width: 420px;
+  padding: 24px 28px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  font-family: system-ui, sans-serif;
+  margin: 40px auto 60px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.cake {
+  transform: scale(2.5);
+  transform-origin: top center;
+}
+
+.nav-links {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;          /* separación entre Back y Video */
+  align-items: center;
+}
+
+.nav-link:hover {
+  color: #ff66c4;
+  text-decoration: underline;
+}
+
+/* Fondo de estrellitas moradas */
+
+.stars {
+  position: fixed;        
+  inset: 0;
+  pointer-events: none;   
+  z-index: 0;             
+}
+
+.scene,
+.bday-card {
+  position: relative;
+  z-index: 1;             
+}
+
+.star {
+  position: absolute;
+  color: #b46cff;
+  font-size: 18px;
+  opacity: 0;
+  animation: floatStar 8s linear infinite;
+}
+
+.star:nth-child(1) { left: 10%; animation-delay: 0s; }
+.star:nth-child(2) { left: 25%; animation-delay: 1s; }
+.star:nth-child(3) { left: 40%; animation-delay: 2s; }
+.star:nth-child(4) { left: 55%; animation-delay: 3s; }
+.star:nth-child(5) { left: 70%; animation-delay: 4s; }
+.star:nth-child(6) { left: 85%; animation-delay: 5s; }
+.star:nth-child(7) { left: 20%; animation-delay: 6s; }
+.star:nth-child(8) { left: 50%; animation-delay: 7s; }
+.star:nth-child(9) { left: 75%; animation-delay: 8s; }
+.star:nth-child(10){ left: 35%; animation-delay: 9s; }
+
+@keyframes floatStar {
+  0% {
+    transform: translateY(110vh) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 0;
+  }
+}
+
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(120deg,#9414de,#74429f,#861b86);
+  animation: lockAnim 8s infinite alternate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  z-index: 9999;
+  color: white;
+  font-size: 20px;
+}
+
+@keyframes lockAnim {
+  0% { filter: hue-rotate(0deg) brightness(1); }
+  100% { filter: hue-rotate(360deg) brightness(1.2); }
+}
+
+/* Ajustes para pantallas pequeñas (celular) */
+@media (max-width: 600px) {
+
+  .scene {
+    margin-left: 0;
+    margin-top: 20px;
+  }
+
+  .cake {
+    transform: scale(1.2);      
+    transform-origin: top center;
+  }
+
+  .bday-card {
+    max-width: 90vw;            
+    margin: 30px auto 40px;
+  }
+
+  .bday-card p {
+    font-size: 14px;
+  }
+}
+
+
+
